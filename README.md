@@ -17,16 +17,16 @@ In the [BST computation model](https://doi.org/10.1007/978-3-642-40273-9_16), th
 
 Note that the first two input families are access-only (no insertions or deletions) and the accesses form a permutation of the keys in the BST (i.e., $m = n$).
 
-Our main result is that two widely studied online BSTs, [Splay trees](https://doi.org/10.1145/3828.3835) and [Greedy BST](https://doi.org/10.1137/1.9781611973068.55), achieve linear total cost ($O(n)$ or ${O(n + m)}$) on all four input families from any initial $n$-node BST. To the best of our knowledge, these linear bounds were not previously known for either algorithm, and were stated as the [traversal conjecture](https://doi.org/10.1145/3828.3835), the [split conjecture](https://doi.org/10.1090/dimacs/007/08), the [deque conjecture](https://doi.org/10.1007/BF02579253), and a conjecture of [CGKMS15](https://doi.org/10.1109/FOCS.2015.32).
+Our main result is that two widely studied online BSTs, [Splay trees](https://doi.org/10.1145/3828.3835) and [Greedy BST](https://doi.org/10.1137/1.9781611973068.55), achieve linear total cost ($O(n)$ or ${O(n + m)}$) on all four input families from any initial $n$-node BST. To the best of our knowledge, these linear bounds were not previously known for either algorithm, and were stated as the [traversal conjecture](https://doi.org/10.1145/3828.3835), the [split conjecture](https://doi.org/10.1090/dimacs/007/08), the [deque conjecture](https://doi.org/10.1007/BF02579253), and a conjecture of \[[CGKMS15](https://doi.org/10.1109/FOCS.2015.32)\].
 
 The table below compares prior best-known bounds from any initial $n$-node BST with our results (where $\tilde{O}$ hides $\mathrm{poly}(\log\thinspace\log\thinspace\log\thinspace n)$ factors, $\alpha$ is the inverse Ackermann function, and $\alpha_\omega$ grows even more slowly than $\alpha$):
 
 | Input Family | Prior best (Splay) | Prior best (Greedy) | This repo (both) |
 | --- | --- | --- | --- |
-| **Pattern-avoiding permutations** | $n \cdot \tilde{O}_\pi(\log\thinspace\log\thinspace n)$ ([BKO24](https://doi.org/10.1145/3618260.3649631), [CHH+26](https://arxiv.org/abs/2607.18498)) | $O_\pi(n \cdot 2^{(1 + o(1))\alpha(n)})$ ([CGKMS15](https://doi.org/10.1109/FOCS.2015.32), [CPY24](https://doi.org/10.1137/1.9781611977912.7)) | $O_\pi(n)$ |
-| **Preorder and path traversals** | $n \cdot \tilde{O}(\log\thinspace\log\thinspace n)$ ([CHH+26](https://arxiv.org/abs/2607.18498)) | $O(n \cdot 2^{\alpha(n)})$ in general, or $O(n\alpha(n))$ on paths ([CGJ+23](https://doi.org/10.1137/1.9781611977554.ch22)) | $O(n)$ |
-| **Splits** | $n \cdot \tilde{O}(\log\thinspace\log\thinspace n)$ ([CHH+26](https://arxiv.org/abs/2607.18498)) | $O(n \cdot 2^{\alpha(n)})$ ([CGJ+23](https://doi.org/10.1137/1.9781611977554.ch22)) | $O(n)$ |
-| **Deque** ($m$ ops) | $O((n + m)\alpha_\omega(n + m))$ ([MWYZ26](https://github.com/sorrachai/SplayTree-Deque-Ordinal-Inverse-Ackermann-Bound)) | $O((n + m)\alpha(n + m))$ ([CGJ+23](https://doi.org/10.1137/1.9781611977554.ch22)) | $O(n + m)$ |
+| **Pattern-avoiding permutations** | $n \cdot \tilde{O}_\pi(\log\thinspace\log\thinspace n)$ \[[BKO24](https://doi.org/10.1145/3618260.3649631), [CHH+26](https://arxiv.org/abs/2607.18498)\] | $O_\pi(n \cdot 2^{(1 + o(1))\alpha(n)})$ \[[CGKMS15](https://doi.org/10.1109/FOCS.2015.32), [CPY24](https://doi.org/10.1137/1.9781611977912.7)\] | $O_\pi(n)$ |
+| **Preorder and path traversals** | $n \cdot \tilde{O}(\log\thinspace\log\thinspace n)$ \[[CHH+26](https://arxiv.org/abs/2607.18498)\] | $O(n \cdot 2^{\alpha(n)})$ in general, or $O(n\alpha(n))$ on paths \[[CGJ+23](https://doi.org/10.1137/1.9781611977554.ch22)\] | $O(n)$ |
+| **Splits** | $n \cdot \tilde{O}(\log\thinspace\log\thinspace n)$ \[[CHH+26](https://arxiv.org/abs/2607.18498)\] | $O(n \cdot 2^{\alpha(n)})$ \[[CGJ+23](https://doi.org/10.1137/1.9781611977554.ch22)\] | $O(n)$ |
+| **Deque** ($m$ ops) | $O((n + m)\alpha_\omega(n + m))$ \[[MWYZ26](https://github.com/sorrachai/SplayTree-Deque-Ordinal-Inverse-Ackermann-Bound)\] | $O((n + m)\alpha(n + m))$ \[[CGJ+23](https://doi.org/10.1137/1.9781611977554.ch22)\] | $O(n + m)$ |
 
 ## Proof Structure
 
